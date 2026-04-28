@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Blockchain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <nav class="topbar">
+                <div class="brand">
+                    <span class="brand-mark">SC</span>
+                    <div>
+                        <h1>Supply Chain Blockchain</h1>
+                    </div>
+                </div>
+                <button id="resetDemoBtn" class="ghost-button">Reset Demo</button>
+            </nav>
+
+            <div class="hero-grid">
+                <section class="hero-copy">
+                    <div class="hero-chip-row">
+                        <span class="hero-chip">SHA-256 Verified</span>
+                        <span class="hero-chip">Supply Chain Timeline</span>
+                        <span class="hero-chip">Tamper Demo</span>
+                    </div>
+                    <p class="eyebrow">Tamper-evident ledger simulation</p>
+        
+                    <p class="hero-text">
+                        Explore a supply chain ledger, add live entries, simulate tampering,
+                        and watch chain validation react instantly through a modern web interface.
+                    </p>
+                    <div class="hero-actions">
+                        <button id="validateBtn" class="primary-button">Validate Chain</button>
+                        <button id="seedTamperBtn" class="secondary-button">Run Tamper Demo</button>
+                    </div>
+                    <div class="hero-metrics">
+                        <article class="hero-metric">
+                            <span>Integrity Layer</span>
+                            <strong>Hash-linked blocks</strong>
+                        </article>
+                        <article class="hero-metric">
+                            <span>Core Idea</span>
+                            <strong>Immutable ledger demo</strong>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="hero-panel glass-card">
+                    <div class="hero-orbit hero-orbit-one"></div>
+                    <div class="hero-orbit hero-orbit-two"></div>
+                    <p class="panel-label">Integrity Monitor</p>
+                    <div id="validationBadge" class="validation-badge status-valid">VALID</div>
+                    <p id="validationSummary" class="validation-summary">
+                        The chain is intact and all block hashes are consistent.
+                    </p>
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <span class="stat-label">Blocks</span>
+                            <strong id="blockCount">0</strong>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Latest Status</span>
+                            <strong id="latestStatus">-</strong>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Compromised From</span>
+                            <strong id="firstBadBlock">None</strong>
+                        </article>
+                    </div>
+                    <div class="signal-line"></div>
+                </section>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="glass-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Ledger Timeline</p>
+                        <h3>Blockchain Overview</h3>
+                    </div>
+                    <p class="section-copy">Every block stores supply chain data, its own hash, and the previous block hash.</p>
+                </div>
+                <div id="chainContainer" class="chain-list"></div>
+            </section>
+
+            <section class="controls-grid">
+                <article class="glass-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">New Block</p>
+                            <h3>Add Supply Chain Entry</h3>
+                        </div>
+                    </div>
+                    <form id="entryForm" class="form-grid">
+                        <label>
+                            <span>Product name</span>
+                            <input name="product_name" value="SmartPhone X200" required>
+                        </label>
+                        <label>
+                            <span>Origin</span>
+                            <input name="origin" value="Regional Distribution Warehouse, Navi Mumbai" required>
+                        </label>
+                        <label>
+                            <span>Destination</span>
+                            <input name="destination" value="Retail Store Cluster, Pune" required>
+                        </label>
+                        <label>
+                            <span>Quantity</span>
+                            <input name="quantity" type="number" min="0" value="250" required>
+                        </label>
+                        <label>
+                            <span>Status</span>
+                            <select name="status" required>
+                                <option value="raw_material_sourced">raw_material_sourced</option>
+                                <option value="manufactured">manufactured</option>
+                                <option value="quality_checked">quality_checked</option>
+                                <option value="packaged">packaged</option>
+                                <option value="shipped">shipped</option>
+                                <option value="in_transit">in_transit</option>
+                                <option value="customs_cleared">customs_cleared</option>
+                                <option value="warehouse_stored">warehouse_stored</option>
+                                <option value="out_for_delivery">out_for_delivery</option>
+                                <option value="delivered" selected>delivered</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Handler</span>
+                            <input name="handler" value="QuickDrop Couriers" required>
+                        </label>
+                        <label class="full-width">
+                            <span>Notes</span>
+                            <textarea name="notes" rows="4">Retail replenishment batch prepared for western region stores.</textarea>
+                        </label>
+                        <button type="submit" class="primary-button full-width">Add Block</button>
+                    </form>
+                </article>
+
+                <article class="glass-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Security Test</p>
+                            <h3>Tamper Demo</h3>
+                        </div>
+                    </div>
+                    <form id="tamperForm" class="form-grid">
+                        <label>
+                            <span>Block index</span>
+                            <select id="tamperIndex" name="index"></select>
+                        </label>
+                        <label>
+                            <span>New quantity</span>
+                            <input name="quantity" type="number" min="0" placeholder="Leave blank to keep current">
+                        </label>
+                        <label class="full-width">
+                            <span>New notes</span>
+                            <textarea name="notes" rows="4" placeholder="Overwrite notes to simulate tampering"></textarea>
+                        </label>
+                        <button type="submit" class="danger-button full-width">Tamper Block</button>
+                    </form>
+                </article>
+            </section>
+
+            <section class="inspector-grid">
+                <article class="glass-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Block Explorer</p>
+                            <h3>Detailed View</h3>
+                        </div>
+                    </div>
+                    <div id="detailPanel" class="detail-panel"></div>
+                </article>
+
+                <article class="glass-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Activity</p>
+                            <h3>Session Log</h3>
+                        </div>
+                    </div>
+                    <div id="activityLog" class="activity-log"></div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
